@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services | Neel Travels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins', sans-serif;}
+
+body{background:#0d0d0d;color:white;}
+
+/* NAVBAR */
+header{position:fixed;width:100%;top:0;z-index:1000;transition:0.3s;}
+header.scrolled{background:black;box-shadow:0 2px 10px rgba(0,0,0,0.8);}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 60px;}
+nav h1{color:gold;}
+nav ul{display:flex;gap:30px;list-style:none;}
+nav ul li a{color:white;text-decoration:none;}
+nav ul li a:hover{color:gold;}
+
+/* HERO */
+.hero{
+    height:50vh;
+    background:url('https://images.unsplash.com/photo-1519821172141-b5d8e1c3c2d7') center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.hero h2{
+    font-size:50px;
+    background:rgba(0,0,0,0.6);
+    padding:20px 40px;
+}
+
+/* SECTION */
+section{padding:100px 60px;}
+.section-title{text-align:center;color:gold;font-size:40px;margin-bottom:30px;}
+
+/* FILTER */
+.filters{text-align:center;margin-bottom:30px;}
+.filters button{
+    margin:5px;
+    padding:8px 20px;
+    border:none;
+    background:gold;
+    color:black;
+    cursor:pointer;
+    border-radius:20px;
+}
+
+/* GRID */
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:30px;
+}
+
+.service-card{
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(40px);
+}
+.service-card.show{opacity:1;transform:translateY(0);}
+.service-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 20px rgba(255,215,0,0.4);
+}
+
+/* BUTTON */
+.btn{
+    margin-top:15px;
+    padding:10px 20px;
+    background:gold;
+    border:none;
+    cursor:pointer;
+    border-radius:20px;
+}
+
+/* MODAL */
+.modal{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    overflow:auto;
+}
+
+.modal-content{
+    background:#1a1a1a;
+    padding:30px;
+    border-radius:10px;
+    width:85%;
+    max-width:900px;
+    text-align:center;
+}
+
+.modal img{
+    width:100%;
+    border-radius:10px;
+    margin:10px 0;
+}
+
+/* CONFIRM BUTTON */
+.confirm-btn{
+    background:gold;
+    color:black;
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    margin-top:20px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    background:black;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header id="navbar">
+<nav>
+<h1>Neel Travels</h1>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="destinations.html">Destinations</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="hero">
+<h2>Luxury Services</h2>
+</div>
+
+<section>
+<h2 class="section-title">What We Offer</h2>
+
+<div class="filters">
+<button onclick="filterServices('all')">All</button>
+<button onclick="filterServices('travel')">Travel</button>
+<button onclick="filterServices('experience')">Experience</button>
+<button onclick="filterServices('wellness')">Wellness</button>
+</div>
+
+<div class="services-grid">
+
+<div class="service-card travel">
+<h3>Private Jets</h3>
+<p>Fly with complete luxury and privacy.</p>
+<button class="btn" onclick="book('jet')">Book Now</button>
+</div>
+
+<div class="service-card travel">
+<h3>5-Star Resorts</h3>
+<p>Stay at the most luxurious resorts worldwide.</p>
+<button class="btn" onclick="book('resort')">Book Now</button>
+</div>
+
+<div class="service-card experience">
+<h3>Luxury Dining</h3>
+<p>Exclusive gourmet experiences worldwide.</p>
+<button class="btn" onclick="book('dining')">Book Now</button>
+</div>
+
+<div class="service-card experience">
+<h3>VIP Tours</h3>
+<p>Private city tours with VIP access.</p>
+<button class="btn" onclick="book('tour')">Book Now</button>
+</div>
+
+<div class="service-card wellness">
+<h3>Spa Retreats</h3>
+<p>Relax in premium wellness destinations.</p>
+<button class="btn" onclick="book('spa')">Book Now</button>
+</div>
+
+<div class="service-card experience">
+<h3>Travel Concierge</h3>
+<p>Personal assistant for your journey.</p>
+<button class="btn" onclick="book('concierge')">Book Now</button>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content" id="modalContent"></div>
+</div>
+
+<footer>
+© 2026 Neel Travels
+</footer>
+
+<script>
+
+// Navbar scroll
+window.addEventListener("scroll",()=>{
+document.getElementById("navbar").classList.toggle("scrolled",window.scrollY>50);
+});
+
+// FILTER
+function filterServices(category){
+let cards=document.querySelectorAll(".service-card");
+cards.forEach(card=>{
+card.style.display=(category==="all"||card.classList.contains(category))?"block":"none";
+});
+}
+
+// BOOK SYSTEM
+function book(type){
+let content="";
+
+// JETS
+if(type==="jet"){
+content=`
+<h2>Private Jets ✈️</h2>
+<img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde">
+<p>Gulfstream G650 - ₹5,00,000/hour</p>
+<p>Route: Mumbai → Dubai → London</p>
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<p>Bombardier Global - ₹4,50,000/hour</p>
+<p>Route: Delhi → Paris → New York</p>
+`;
+}
+
+// RESORT
+if(type==="resort"){
+content=`
+<h2>Luxury Resorts 🏨</h2>
+<img src="https://images.unsplash.com/photo-1501117716987-c8e2a1a9b0b5">
+<p>Maldives - ₹1,50,000/night</p>
+
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945">
+<p>Switzerland - ₹1,20,000/night</p>
+`;
+}
+
+// DINING
+if(type==="dining"){
+content=`
+<h2>Luxury Dining 🍽️</h2>
+<img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee">
+<p>Taj Hotel - ₹10,000/person</p>
+
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e">
+<p>Burj Al Arab - ₹25,000/person</p>
+`;
+}
+
+// TOUR
+if(type==="tour"){
+content=`
+<h2>VIP Tours 🌍</h2>
+<p>Dubai VIP Tour - ₹80,000</p>
+<p>Paris Private Tour - ₹1,20,000</p>
+`;
+}
+
+// SPA
+if(type==="spa"){
+content=`
+<h2>Spa Retreats 💆</h2>
+<p>Bali Spa - ₹25,000</p>
+<p>Kerala Ayurveda - ₹15,000</p>
+`;
+}
+
+// CONCIERGE
+if(type==="concierge"){
+content=`
+<h2>Travel Concierge 🧳</h2>
+<p>Full Trip Planning - ₹50,000</p>
+<p>VIP Assistance - ₹75,000</p>
+`;
+}
+
+// FINAL BUTTONS
+content+=`
+<br><button class="confirm-btn" onclick="confirmBooking()">Confirm Booking</button>
+<br><br><button class="btn" onclick="closeModal()">Close</button>
+`;
+
+document.getElementById("modalContent").innerHTML=content;
+document.getElementById("modal").style.display="flex";
+}
+
+// CLOSE
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+// CONFIRM
+function confirmBooking(){
+alert("Booking Confirmed! 🎉");
+}
+
+// ANIMATION
+const cards=document.querySelectorAll('.service-card');
+window.addEventListener('scroll',()=>{
+cards.forEach(card=>{
+if(card.getBoundingClientRect().top<window.innerHeight-50){
+card.classList.add("show");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
